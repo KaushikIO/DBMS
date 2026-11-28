@@ -280,8 +280,8 @@ async function start() {
     process.exit(1);
   }
 
-  const server = app.listen(config.port, () => {
-    console.log(`SmartPark running at http://localhost:${config.port}`);
+  const server = app.listen(config.port, config.host, () => {
+    console.log(`SmartPark running on ${config.host}:${config.port}`);
   });
   server.on('error', err => {
     console.error(err.code === 'EADDRINUSE'
